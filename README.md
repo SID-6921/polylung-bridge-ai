@@ -16,24 +16,52 @@ Built as preliminary-data feasibility infrastructure for R21 grant submission.
 
 ---
 
+## Microplastics Evidence Status (Aim 1 Feasibility)
+
+The grant's Preliminary Studies section cites this evidence directly. Full detail is in
+each folder's own README; this table is the index.
+
+| Evidence | Result | Artifact |
+|----------|--------|----------|
+| FLOPP spectral classifier (14-class FTIR) | 0.78 macro F1 internal; 0.44 on FLOPP-e (weathered), or 0.69 restricted to the PE/PP/PS/PVC panel | `evidence/public/spectral_polymer/`, `evidence/public/resubmission_exhibits/floppe_panel_breakdown.md` |
+| SEM shape classifier, original split | 100% accuracy - **invalid**, diagnosed as session-level data leakage | `evidence/public/sem_shape/data_leakage_notes.md` |
+| SEM shape classifier, session-grouped re-run | Leakage fixed; fibre/fragment held up, bead could not be evaluated (1 source product only) | `evidence/public/sem_shape_grouped/` |
+| SEM shape classifier, cross-institution validation | Swin-T 74.2% vs. 54.4% baseline on CUNY biosolids (n=697) | `evidence/public/sem_shape_external_validation/` |
+| UNICAMP paired SEM+FTIR polymer-ID (n=14) | 5 independent methods, all at or below the 42.9% majority baseline - a negative result, not a bug | `evidence/public/unicamp_classification/`, `evidence/public/resubmission_exhibits/unicamp_n14_five_methods.md` |
+
+---
+
 ## Repo Layout
 
 ```
 polylung-bridge-ai/
 |-- backend/            FastAPI services (/health, /analyze, /pspii)
 |-- frontend/           Streamlit app
-|-- scripts/            Reproducible workflow scripts (PD-1, PD-2, PD-4)
+|-- scripts/            Reproducible workflow scripts
 |-- evidence/
 |   |-- public/
-|   |   |-- pd1/        LungHist700 training evidence
-|   |   |-- pd2/        PSPII derivation from Balkrishna 2025 Fig.5
-|   |   `-- pd4/        API integration benchmark
+|   |   |-- pd1/                           LungHist700 training evidence
+|   |   |-- pd2/                           PSPII derivation from Balkrishna 2025 Fig.5
+|   |   |-- pd4/                           API integration benchmark
+|   |   |-- spectral_polymer/              FLOPP/FLOPP-e FTIR classifier (internal + weathered)
+|   |   |-- sem_shape/                     SEM shape classifier, original run (superseded, see below)
+|   |   |-- sem_shape_grouped/             SEM shape classifier, session-grouped honest re-run
+|   |   |-- sem_shape_improved/            SEM shape classifier, tuned + external validation
+|   |   |-- sem_shape_external_validation/ Cross-institution validation (CUNY biosolids, n=697)
+|   |   |-- unicamp_classification/        The only paired SEM+FTIR polymer-ID data (n=14, negative)
+|   |   `-- resubmission_exhibits/         Dec 2026 NIH resubmission evidence tables/plans
 |   `-- restricted/
 |       `-- hbil/       Policy notice - no protected data committed
 |-- claims/             claims_ledger.csv - traceability ledger
 |-- governance/         Data-sharing and evidence policy
 `-- data/               Runtime weights (synced from evidence/public/pd2/)
 ```
+
+See `evidence/README.md` for a one-line description of every evidence folder above.
+The project's own account of what each evidence folder does and does not show (including
+the `sem_shape` -> `sem_shape_grouped` leakage fix, and why `unicamp_classification` is a
+negative result rather than a bug) is written out in that file and in each folder's own
+README - read those before citing a specific number from this repo.
 
 ---
 
