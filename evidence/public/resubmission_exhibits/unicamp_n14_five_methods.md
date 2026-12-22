@@ -27,6 +27,8 @@ Source: `evidence/public/unicamp_classification/` (`loocv_results.json`,
 
 **Reading:** this is not proof that SEM morphology can never carry polymer-chemistry
 signal. It is proof that n=14 cannot support that claim by any method tried so far.
-This is the direct evidence for why Aim 1 needs the n=120 paired benchmark: the
-smaller dataset already fails, which motivates the larger one rather than assuming
-feasibility without data.
+This is the direct evidence for why Aim 1 needs a properly powered paired benchmark
+(target raised to at least n=240, 60 per class, stretch n=320, after the reviewers
+noted n=120 gives only a +/-0.18 CI on recall, too wide to confirm or reject the Go
+threshold): the smaller dataset already fails, which motivates the larger one rather
+than assuming feasibility without data.
