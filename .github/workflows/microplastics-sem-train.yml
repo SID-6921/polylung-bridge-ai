@@ -35,7 +35,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-pd1.txt
-          pip install -r backend/requirements.txt
 
       - name: Install archive tools
         run: |
@@ -151,11 +150,6 @@ jobs:
             --lr 1e-4 \
             --pretrained \
             --output evidence/public/pd1/microplastics_sem_metrics.json
-
-      - name: Run tests
-        run: |
-          set -euo pipefail
-          PYTHONPATH=backend pytest -q
 
       - name: Upload SEM artifacts
         uses: actions/upload-artifact@v4

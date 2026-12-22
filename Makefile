@@ -1,22 +1,9 @@
 PYTHON=python
 
-install-backend:
-	pip install -r backend/requirements.txt
-
-install-frontend:
-	pip install -r frontend/requirements.txt
-
-run-backend:
-	uvicorn app.main:app --app-dir backend --reload --host 0.0.0.0 --port 8000
-
-run-frontend:
-	set API_URL=http://localhost:8000 && streamlit run frontend/app.py
-
-test:
-	PYTHONPATH=backend python -m pytest -q
-
-compose-up:
-	docker compose up --build
+# The deployed API, dashboard, and docker-compose stack moved to a private
+# repo (backend/, frontend/, docker-compose.yml are proprietary). pd4-benchmark
+# below still assumes a backend reachable at localhost:8000; run it from the
+# proprietary repo, or point it at wherever that service is actually running.
 
 pd2-derive:
 	python scripts/derive_pspii_weights.py --input evidence/public/pd2/balkrishna_2024_extracted.csv --output evidence/public/pd2/pspii_weights_final.json

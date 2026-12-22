@@ -33,10 +33,13 @@ each folder's own README; this table is the index.
 
 ## Repo Layout
 
+The deployed API, scoring/hazard-ontology engine, and product dashboard live in a
+separate private repository (public benchmark data vs. proprietary production
+assets, split 2026-12-22). This repo holds the research evidence and reproduction
+code only.
+
 ```
 polylung-bridge-ai/
-|-- backend/            FastAPI services (/health, /analyze, /pspii)
-|-- frontend/           Streamlit app
 |-- scripts/            Reproducible workflow scripts
 |-- evidence/
 |   |-- public/
@@ -67,23 +70,10 @@ README - read those before citing a specific number from this repo.
 
 ## Quick Start
 
-### Backend
-```bash
-pip install -r backend/requirements.txt
-uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000
-```
-
-### Frontend
-```bash
-pip install -r frontend/requirements.txt
-set API_URL=http://localhost:8000
-streamlit run frontend/app.py
-```
-
-### Tests
-```bash
-PYTHONPATH=backend python -m pytest -q
-```
+Reproducing the evidence below needs only `scripts/` and a Python environment
+(see each script's own `--help`). The API, dashboard, and their tests moved to
+the private production repo; this repo has nothing left to install-backend,
+run-backend, or run-frontend for.
 
 ---
 
